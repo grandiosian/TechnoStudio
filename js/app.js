@@ -508,7 +508,19 @@
     }, icone(ico), h('span.tb-vue-txt', txt));
     return h('div.tb-vue', { role: 'group', 'aria-label': 'Essai à la place de l’élève : choix de la vue' },
       opt(false, 'Élève', ICO.personne, 'Vue élève : l’atelier comme le voit l’élève (fenêtres, fonctions et règles de l’atelier)'),
-      opt(true, 'Enseignant', ICO.tableau, 'Vue enseignant : toute l’interface et tous les modes, toujours connecté comme l’élève'));
+      opt(true, 'Enseignant', ICO.tableau, 'Vue enseignant : toute l’interface et tous les modes, toujours connecté comme l’élève'),
+      boutonRemise());
+  }
+  /* ↺ : remettre l'atelier ouvert à zéro pour l'élève test (module de la Centrale, qui confirme, efface et recharge).
+     Un seul bouton, reposé à chaque dessin de la barre ; null avec un module plus ancien. */
+  let remise = null;
+  function boutonRemise() {
+    if (!remise && C() && C().boutonReinitialiser) {
+      remise = C().boutonReinitialiser({ classe: 'tb-vue-opt', atelier: () => (app.activiteOuverte ? (app.activiteOuverte() || '').split('/')[0] : '') });
+    }
+    if (!remise) return null;
+    remise.maj();
+    return remise.bouton;
   }
   // La vue est gardée par la Centrale avec la session (Centrale.vue / changerVue) : le portail et les autres applications
   // la retrouvent. Module plus ancien : gardée pour l'onglet seulement (sessionStorage).
